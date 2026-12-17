@@ -10,10 +10,12 @@
 
 
 import { StyleSheet, Text, View } from 'react-native';
-import { Badge, Cartao, Tela, BotaoIcone } from '@/components/ui';
+import {  Cartao, Tela, BotaoIcone } from '@/components/ui';
 import { casas } from '@/data/casas';
 import { resumoDasCasas } from '@/utils';
-import { espaco, fonte, raio, useTema } from '@/theme';
+import { espaco, fonte, useTema } from '@/theme';
+import CartaoCasa from '@/components/ui/CartaoCasa';
+
 
 export default function Inicio() {
   const { cores, escuro, alternarTema } = useTema();
@@ -67,24 +69,10 @@ export default function Inicio() {
           </Text>
         </Cartao>
       </View>
-
       {casas.map((casa) => (
-        <Cartao key={casa.id} style={estilos.cartao}>
-          <View style={[estilos.foto, { backgroundColor: cores.borda }]} />
+  <CartaoCasa key={casa.id} casa={casa} />
+))}
 
-          <View style={estilos.textos}>
-            <Text style={[estilos.nome, { color: cores.texto }]}>
-              {casa.nome}
-            </Text>
-
-            <Text style={[estilos.detalhe, { color: cores.textoSuave }]}>
-              {casa.bairro}, {casa.cidade}
-            </Text>
-
-            <Badge texto={`${casa.capacidade - casa.ocupacao} vagas`} />
-          </View>
-        </Cartao>
-      ))}
     </Tela>
   );
 }
@@ -126,31 +114,7 @@ const estilos = StyleSheet.create({
 
   rotulo: {
     fontSize: fonte.pequena,
-  },
+  }
 
-  cartao: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: espaco.md,
-  },
 
-  foto: {
-    width: 72,
-    height: 72,
-    borderRadius: raio.sm,
-  },
-
-  textos: {
-    flex: 1,
-    gap: espaco.xs,
-  },
-
-  nome: {
-    fontSize: fonte.corpo,
-    fontWeight: 'bold',
-  },
-
-  detalhe: {
-    fontSize: fonte.pequena,
-  },
 });
