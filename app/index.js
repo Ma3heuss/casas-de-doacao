@@ -9,12 +9,12 @@
 //   E39 (etapa 7)  carregando, erro, acessibilidade e duas colunas em tela larga
 
 
-import { StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, View } from 'react-native';
 import {  Cartao, Tela, BotaoIcone } from '@/components/ui';
 import { casas } from '@/data/casas';
 import { resumoDasCasas } from '@/utils';
 import { espaco, fonte, useTema } from '@/theme';
-import CartaoCasa from '@/components/ui/CartaoCasa';
+import CartaoCasa from '@/components/CartaoCasa';
 
 
 export default function Inicio() {
@@ -70,7 +70,11 @@ export default function Inicio() {
         </Cartao>
       </View>
       {casas.map((casa) => (
-  <CartaoCasa key={casa.id} casa={casa} />
+         <CartaoCasa 
+          key={casa.id} 
+          casa={casa} 
+          onPress={() => Alert.alert(casa.nome, `Visitas: ${casa.visitas}`)}
+         />
 ))}
 
     </Tela>
