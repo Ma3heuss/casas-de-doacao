@@ -11,6 +11,30 @@ import { espaco, fonte, raio, useTema } from '@/theme';
 
 export default function CartaoCasa({ casa, onPress }) {
   const { cores } = useTema();
+
+    // Calcula quantas vagas estão disponíveis
+  const livres = casa.capacidade - casa.ocupacao;
+
+
+  // Valores padrão: 4 ou mais vagas
+  let selo = `${livres} vagas`;
+  let tom = 'sucesso';
+
+  // Verifica a quantidade de vagas
+  if (livres === 0) {
+    selo = 'Lotada';
+    tom = 'perigo';
+
+  } else if (livres === 1) {
+    selo = 'Última vaga';
+    tom = 'alerta';
+
+  } else if (livres <= 3) {
+    selo = `Últimas ${livres} vagas`;
+    tom = 'alerta';
+  }
+
+
   return (
 
 
@@ -38,7 +62,7 @@ export default function CartaoCasa({ casa, onPress }) {
         <Text style={[estilos.detalhe, { color: cores.textoSuave }]}>{casa.aceita}</Text>
       </View>
         
-        <Badge texto={`${casa.capacidade - casa.ocupacao} vagas`} />
+        <Badge texto={selo} tom={tom} />
       </View>
     </Cartao>
     </Pressable>
