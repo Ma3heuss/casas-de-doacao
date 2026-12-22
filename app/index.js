@@ -9,21 +9,35 @@
 //   E39 (etapa 7)  carregando, erro, acessibilidade e duas colunas em tela larga
 
 
-import { Alert, StyleSheet, Text, View } from 'react-native';
-import {  Cartao, Tela, BotaoIcone } from '@/components/ui';
-import { casas } from '@/data/casas';
-import { resumoDasCasas } from '@/utils';
+import { Alert, StyleSheet, Text, View, FlatList } from 'react-native';
+import {  Cartao, Tela, BotaoIcone, Campo } from '@/components/ui';
+
+import { resumoDasCasas, paraBusca } from '@/utils';
 import { espaco, fonte, useTema } from '@/theme';
 import CartaoCasa from '@/components/CartaoCasa';
+
+// sai:
+import { casas } from '@/data/casas';
+// entra:
+import { useCasas } from '@/data/CasasContext';
+import { useState } from 'react';
 
 
 export default function Inicio() {
   const { cores, escuro, alternarTema } = useTema();
+  const { casas, atualizando, recarregar } = useCasas();
+  const [termo, setTermo] = useState('');
   const resumo = resumoDasCasas(casas);
 
-  return (
-    <Tela rolar>
-      <View style={estilos.topo}>
+
+const busca = paraBusca(termo);
+const visiveis = casas.filter((casa) => paraBusca(casa.nome).includes(busca));
+
+
+
+  const topo = (
+  <View style={estilos.cabecalho}>
+    <View style={estilos.topo}>
         <View style={estilos.titulos}>
           <Text style={[estilos.titulo, { color: cores.texto }]}>
             Casas de adoção
@@ -69,15 +83,39 @@ export default function Inicio() {
           </Text>
         </Cartao>
       </View>
-      {casas.map((casa) => (
-         <CartaoCasa 
-          key={casa.id} 
-          casa={casa} 
-          onPress={() => Alert.alert(casa.nome, `Visitas: ${casa.visitas}`)}
-         />
-))}
+      <Campo
+  rotulo="Buscar casa"
+  icone="search-outline"
+  placeholder="Nome, bairro ou cidade"
+  value={termo}
+  onChangeText={setTermo}
+/>
+  </View>
+);
 
-    </Tela>
+  return (
+
+
+
+
+    
+    <Tela>
+  <FlatList
+    data={visiveis}
+    keyExtractor={(casa) => String(casa.id)}
+    renderItem={({ item }) => (
+      <CartaoCasa
+        casa={item}
+        onPress={() => Alert.alert(item.nome, `Visitas: ${item.visitas}`)}
+      />
+    )}
+    ListHeaderComponent={topo}
+    refreshing={atualizando}
+    onRefresh={recarregar}
+    contentContainerStyle={estilos.lista}
+  />
+</Tela>
+
   );
 }
 
@@ -118,7 +156,14 @@ const estilos = StyleSheet.create({
 
   rotulo: {
     fontSize: fonte.pequena,
-  }
+  },
+
+  lista: {
+   gap: espaco.md, 
+   paddingBottom: espaco.xl },
+
+  cabecalho: {
+     gap: espaco.md },
 
 
 });
