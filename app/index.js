@@ -10,7 +10,7 @@
 
 
 import { Alert, StyleSheet, Text, View, FlatList } from 'react-native';
-import {  Cartao, Tela, BotaoIcone, Campo } from '@/components/ui';
+import {  Cartao, Tela, BotaoIcone, Campo, EstadoVazio } from '@/components/ui';
 
 import { resumoDasCasas, paraBusca } from '@/utils';
 import { espaco, fonte, useTema } from '@/theme';
@@ -31,7 +31,11 @@ export default function Inicio() {
 
 
 const busca = paraBusca(termo);
-const visiveis = casas.filter((casa) => paraBusca(casa.nome).includes(busca));
+const visiveis = casas.filter((casa) =>
+  paraBusca(casa.nome).includes(busca) ||
+  paraBusca(casa.bairro).includes(busca) ||
+  paraBusca(casa.cidade).includes(busca)
+);
 
 
 
@@ -109,6 +113,16 @@ const visiveis = casas.filter((casa) => paraBusca(casa.nome).includes(busca));
         onPress={() => Alert.alert(item.nome, `Visitas: ${item.visitas}`)}
       />
     )}
+
+    ListEmptyComponent={
+    <EstadoVazio
+      titulo="Nenhuma casa encontrada"
+      mensagem="Tente buscar por outro nome, bairro ou cidade."
+      textoAcao="Limpar busca"
+      onAcao={() => setTermo('')}
+    />
+  }
+
     ListHeaderComponent={topo}
     refreshing={atualizando}
     onRefresh={recarregar}
