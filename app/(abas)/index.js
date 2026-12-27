@@ -9,13 +9,13 @@
 //   E39 (etapa 7)  carregando, erro, acessibilidade e duas colunas em tela larga
 
 
-import { Alert, StyleSheet, Text, View, FlatList } from 'react-native';
+import { StyleSheet, Text, View, FlatList } from 'react-native';
 import {  Cartao, Tela, BotaoIcone, Campo, EstadoVazio } from '@/components/ui';
 
 import { resumoDasCasas, paraBusca } from '@/utils';
 import { espaco, fonte, useTema } from '@/theme';
 import CartaoCasa from '@/components/CartaoCasa';
-
+import { router } from 'expo-router';
 // sai:
 import { casas } from '@/data/casas';
 // entra:
@@ -110,7 +110,7 @@ const visiveis = casas.filter((casa) =>
     renderItem={({ item }) => (
       <CartaoCasa
         casa={item}
-        onPress={() => Alert.alert(item.nome, `Visitas: ${item.visitas}`)}
+        onPress={() => router.push('/casa/' + item.id ) }
       />
     )}
 
