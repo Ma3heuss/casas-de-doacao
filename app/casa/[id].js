@@ -1,9 +1,9 @@
 
 
 import { Image, StyleSheet, Text, View } from 'react-native';
-import { Stack, useLocalSearchParams } from 'expo-router';
+import { Link, Stack, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { EstadoVazio, Tela } from '@/components/ui';
+import { Cartao, EstadoVazio, LinhaInfo, Tela } from '@/components/ui';
 import { useCasas } from '@/data/CasasContext';
 import { fonte, raio, useTema } from '@/theme';
 
@@ -14,6 +14,19 @@ export default function Detalhe() {
   const { casas } = useCasas();
   const { cores } = useTema();
   const casa = casas.find((item) => item.id === Number(id));
+
+
+  const vagasLivres = casa ? casa.capacidade - casa.ocupacao : 0;
+
+const outrasCasas = casa
+  ? casas.filter(
+      (outraCasa) =>
+        outraCasa.cidade === casa.cidade &&
+        outraCasa.id !== casa.id
+    )
+  : [];
+
+
 
   if (!casa) {
   return (
@@ -37,6 +50,34 @@ export default function Detalhe() {
   )}
   <Text style={[estilos.nome, { color: cores.texto }]}>{casa.nome}</Text>
   <Text style={[estilos.descricao, { color: cores.textoSuave }]}>{casa.descricao}</Text>
+
+
+  <Cartao titulo="Vagas e visitas">
+  <LinhaInfo icone="paw-outline" texto={`Aceita: ${casa.aceita}`} />
+  <LinhaInfo icone="paw-outline" texto={`${vagasLivres} vagas de ${casa.capacidade}`} />
+  <LinhaInfo icone="calendar-outline" texto={casa.visitas} />
+</Cartao>
+
+<Cartao titulo="Endereço e contato">
+  <LinhaInfo icone="location-outline" texto={casa.endereco} />
+  <LinhaInfo icone="location-outline" texto={`${casa.bairro}, ${casa.cidade}`} />
+  <LinhaInfo icone="person-outline" texto={casa.responsavel} />
+  <LinhaInfo icone="call-outline" texto={casa.telefone} />
+</Cartao>
+
+<Cartao titulo={`Outras casas em ${casa.cidade}`}>
+  {outrasCasas.map((outraCasa) => (
+    <Link key={outraCasa.id} href={`/casa/${outraCasa.id}`}>
+      {outraCasa.nome}
+    </Link>
+  ))}
+</Cartao>
+
+
+
+
+
+
 </Tela>
 
     
